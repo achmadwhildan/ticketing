@@ -1,0 +1,24 @@
+includes:
+    - ./vendor/larastan/larastan/extension.neon
+    # - phpstan-baseline.neon # Tambahkan setelah generate baseline
+
+parameters:
+    # Folder yang dianalisis
+    paths:
+        - app/
+        - config/
+        - database/
+        - routes/
+
+    # Level analisis (0-9, semakin tinggi semakin strict)
+    level: 5
+
+    # Folder yang dikecualikan
+    excludePaths:
+        # - some/path
+
+    # Error yang diabaikan (gunakan dengan hati-hati!)
+    ignoreErrors:
+        - '#Method App\\Http\\Controllers\\VulnerableAuth\\VulnerableLoginController::dashboard\(\) should return Illuminate\\View\\View but returns Illuminate\\Http\\RedirectResponse#'
+
+    reportUnmatchedIgnoredErrors: false
